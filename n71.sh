@@ -68,6 +68,7 @@ while :; do
     printf ' Device: %s    Session: %s\n' "${N71_ECID:-not selected}" "$N71_SESSION"
     printf '==================================================\n'
     printf ' 1. Set up pinned tools\n 2. Download / verify native iOS 15.8.8\n'
+    printf ' A. Download / verify all official IPSW build inputs\n O. Build N71 system from official IPSWs\n'
     printf ' B. Build a local firmware bundle from a prepared stable payload\n'
     printf ' I. Import a local firmware bundle\n'
     printf ' 3. Build diagnostic and boot assets\n 4. Validate payload and assets\n'
@@ -79,6 +80,8 @@ while :; do
         0|q|Q) exit 0 ;;
         1) run_backend setup; pause_menu ;;
         2) run_backend fetch; pause_menu ;;
+        a|A) run_backend fetch-official; pause_menu ;;
+        o|O) run_backend build-official; pause_menu ;;
         3) run_backend build --assets "$N71_ASSETS"; pause_menu ;;
         4) run_backend check --assets "$N71_ASSETS"; pause_menu ;;
         b|B)

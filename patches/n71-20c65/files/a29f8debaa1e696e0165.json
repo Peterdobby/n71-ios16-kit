@@ -1,0 +1,29 @@
+{
+  "schema": "n71.official-binary-delta/v1",
+  "sources": [
+    {
+      "image": "os",
+      "path": "System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64.11",
+      "size": 110723072,
+      "sha256": "cf3503174a47a7a371cce7d61c38cf9eeeb27cdccca76dab13c6a12ab4cd9bd3"
+    }
+  ],
+  "source_concat_sha256": "cf3503174a47a7a371cce7d61c38cf9eeeb27cdccca76dab13c6a12ab4cd9bd3",
+  "output": {
+    "size": 110723072,
+    "sha256": "a8f78e29ae359fdd0d289871c85a385ec026266fc1951584143a70274b4a66f4"
+  },
+  "format": "BYTE_HUNKS",
+  "hunks": [
+    {
+      "offset": 11090844,
+      "before": "ffc305d1",
+      "after": "d805ff17"
+    },
+    {
+      "offset": 110515553,
+      "before": "83b53cb983736245d106e470636c090b5293c1df3120da89c5da233a9a2be818",
+      "after": "532ec7b6c9259bcc4788822f0cff20ac1d1f53b6cdcd64f5977eab51e523ad84"
+    }
+  ]
+}

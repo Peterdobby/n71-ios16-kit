@@ -358,6 +358,9 @@ def install_root(link, folder, state, layers, layer_info, prior):
         patched = link.call('/bin/cat /mnt8/usr/libexec/backboardd').stdout
         if hashlib.sha256(patched).hexdigest() != '508a8693fd55271e09dd011da8cc36902e5636e156e9e89208da9255388bf9ae':
             raise ValueError('N71 BackBoard patch missing after extraction')
+        if state.get('runtime_provision_required'):
+            from runtime_keys import provision
+            provision(link,'/mnt8',folder,state)
         state['phase'] = 'root_verified'
         shell(link, "printf '%s' " + shlex.quote(json.dumps({'ecid': state['ecid'], 'build': '20C65', 'route': 'mini4'})) + ' > /mnt8/.surreal-mini4.json; /bin/sync')
         save(folder, state)
@@ -416,6 +419,8 @@ def install(args, folder, state):
     if state.get('base_system') not in (None, {'version': BASE_VERSION, 'build': BASE_BUILD}):
         raise ValueError('Session base system mismatch; use a new --session-name.')
     state['base_system'] = {'version': BASE_VERSION, 'build': BASE_BUILD}
+    contract=json.loads((args.candidate/'install-contract.json').read_text())
+    state['runtime_provision_required']=contract.get('runtime_overlay',{}).get('provisioning')=='per-install-ssh-keys'
     print('Validating the N71 system layers and all boot components...', flush=True)
     _, _, components = load_candidate(args.candidate)
     from n71_launchd_fix import validate_package
@@ -517,7 +522,7 @@ def prepare_assets(args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=('setup','fetch','build-firmware','import-firmware',
+    parser.add_argument('action',choices=('setup','fetch','fetch-official','build-official','build-firmware','import-firmware',
                         'build','check','install','boot','prepare-boot','status','rollback'))
     parser.add_argument('--ecid',type=lambda value:int(value,0))
     parser.add_argument('--session-name',default='main')
@@ -527,6 +532,8 @@ def main():
     parser.add_argument('--native',type=Path,default=NATIVE)
     parser.add_argument('--firmware',type=Path,help='local .n71fw bundle')
     parser.add_argument('--output',type=Path)
+    parser.add_argument('--firmware-dir',type=Path,default=ROOT/'firmware')
+    parser.add_argument('--work',type=Path,help='official-build scratch and verified image cache')
     parser.add_argument('--install-ack',action='store_true',help='acknowledge NAND/Preboot writes')
     parser.add_argument('--resume-sshrd',action='store_true')
     parser.add_argument('--json',action='store_true')
@@ -544,6 +551,12 @@ def main():
             result=setup()
         elif args.action=='fetch':
             result=fetch_base(args.native)
+        elif args.action=='fetch-official':
+            from official_inputs import fetch_all
+            result=fetch_all(args.firmware_dir)
+        elif args.action=='build-official':
+            from official_build import build_official
+            result=build_official(args.firmware_dir,args.output or args.candidate,args.work)
         elif args.action=='build-firmware':
             if not args.output:parser.error('build-firmware requires --output')
             from firmware_bundle import build_bundle

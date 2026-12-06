@@ -1,0 +1,53 @@
+{
+  "schema": "n71.official-firmware-inputs/v1",
+  "firmwares": {
+    "native156": {
+      "version": "15.6",
+      "url": "https://updates.cdn-apple.com/2022SummerFCS/fullrestores/012-41736/19A1E631-3FB4-4F85-BE5B-266C40FACEEB/iPhone_4.7_15.6_19G71_Restore.ipsw",
+      "releasedate": "2022-07-20T16:44:45Z",
+      "product": "iPhone8,1",
+      "sha256": "7a596f21a7335715ff65c3bd116679cce525838b41d060ef5db052faaf1ac9df",
+      "filename": "iPhone_4.7_15.6_19G71_Restore.ipsw",
+      "board": "n71ap",
+      "sha1": "175e51f7a37fed66847d2d9615a907c677a241aa",
+      "size": 5269474039,
+      "build": "19G71"
+    },
+    "ipad162": {
+      "version": "16.2",
+      "url": "https://updates.cdn-apple.com/2022FallFCS/fullrestores/032-14002/C873A37F-C971-4460-94F2-33F2F7FDF39F/iPad_64bit_TouchID_ASTC_16.2_20C65_Restore.ipsw",
+      "releasedate": "2022-12-13T18:45:12Z",
+      "product": "iPad6,11",
+      "sha256": "b532aa0f56173a0d8a5b08475c820fb3aab537448697650db8dbbf3630ad8686",
+      "filename": "iPad_64bit_TouchID_ASTC_16.2_20C65_Restore.ipsw",
+      "board": "j71sap",
+      "sha1": "f4f4277d247774c96f2721504f7b00f15d9e4647",
+      "size": 5479766740,
+      "build": "20C65"
+    },
+    "phone162": {
+      "version": "16.2",
+      "url": "https://updates.cdn-apple.com/2022FallFCS/fullrestores/032-13972/5EFD89AE-7C97-4708-95D4-3E24BEE08024/iPhone_4.7_P3_16.2_20C65_Restore.ipsw",
+      "releasedate": "2022-12-13T18:45:15Z",
+      "product": "iPhone10,1",
+      "sha256": "051cd32f4d1ca39c1f26b1fe748cfc3404b812b36dce4ca42aa6435b38a0344f",
+      "filename": "iPhone_4.7_P3_16.2_20C65_Restore.ipsw",
+      "board": "d20ap",
+      "sha1": "d2070b6d9d4fd6d0dab5eec3ece78d4b9e0dfbde",
+      "size": 5803383453,
+      "build": "20C65"
+    },
+    "native1588": {
+      "version": "15.8.8",
+      "url": "https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77510/5D4563BF-445C-4D8D-AF56-0BAC336265F3/iPhone_4.7_15.8.8_19H422_Restore.ipsw",
+      "releasedate": "2026-05-11T17:47:51Z",
+      "product": "iPhone8,1",
+      "sha256": "906751cb5d10ebe666b3873496e5bd1c3ede0cabd26f3a4e10812602855a6ffd",
+      "filename": "iPhone_4.7_15.8.8_19H422_Restore.ipsw",
+      "board": "n71ap",
+      "sha1": "b8d93af9335b4182cf4ed5160cf4ca63e25d131a",
+      "size": 5270350276,
+      "build": "19H422"
+    }
+  }
+}

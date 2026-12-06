@@ -1,0 +1,30 @@
+{
+  "schema": "n71.official-binary-delta/v1",
+  "sources": [
+    {
+      "firmware": "native156",
+      "component": "DeviceTree",
+      "board": "n71ap",
+      "member": "Firmware/all_flash/DeviceTree.n71ap.im4p",
+      "size": 142148,
+      "sha256": "023378ba133b14c6c848e4a05e6355e0f8b8826f66d3a067758094e37db2455e"
+    },
+    {
+      "firmware": "ipad162",
+      "component": "DeviceTree",
+      "board": "j71sap",
+      "member": "Firmware/all_flash/DeviceTree.j71sap.im4p",
+      "size": 127360,
+      "sha256": "0a585448784163103bd067a01495bee2f36b8b3a9d1e50e9c0e33cc6f8293bf1"
+    }
+  ],
+  "source_concat_sha256": "5af7aaebc3a6699826a20935e85553b0e77c9c248e0f299186772ad2b65de8b1",
+  "output": {
+    "kind": "devicetree.raw",
+    "size": 142392,
+    "sha256": "3c33bb10d111d4e3ad951bcab986da05463373ffe2c4c78ad7e3f5109b50a359"
+  },
+  "format": "BSDIFF40",
+  "patch_sha256": "3e07b4d97f370bd48c53f78eff692ab7e9b684acc35a36ab53626b9fb048ecce",
+  "patch_base85": "LQ_OZMn*I+k^lez00000lK=n!00000I4lAH00000LRx4!F+o`-Q(3dpAlm={T7UI^d;t?cKmddwWB>#O02BzphX4=|00bZa0w4ftAd^O#14B&)fCr=@su?m300ThNKqLVWmlf)-QtjD7-zXuLwb!k-fQX1`*{XQVgm#FZoJ4Nbv$v<ppbW_<LHs=&a!L+**w&I)*joVr2{1Gn2So~h7ji{7P>{3IAlpJ(XgM)KSte6i-|q2w00en|$NhkSiXeah2tWV~0Eh$RC;&hJ5C8-K1V{^@0Fn(U>KY9I02*T`B2t4OXfzK{10|Q|ytC;1%S0`Vk}3d501^U$j8F_RW2r?zx+*9bM(Zd7pj#_iRt5y?rKx)f(f}YI6^M7wVpI{PkuX4k05DT(%`f8aNT&)C8~xrdAVOMbIWa+5CR14roq9R|00z~7KmY&&5CANr)&L*?BAGClXeodINoXK1geXeVUVk)Q$rRy2KsI&g=l"
+}

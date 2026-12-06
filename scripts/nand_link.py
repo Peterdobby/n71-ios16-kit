@@ -49,13 +49,14 @@ class Native15Link:
                 "-o", "PubkeyAuthentication=no", "-o", "NumberOfPasswordPrompts=1",
                 "root@127.0.0.1", "export PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin; " + command]
 
-    def call(self, command, check=True, timeout=40):
+    def call(self, command, check=True, timeout=40, *, redact_output=False):
         log_path = self.folder / ("remote-" + str(self.call_index).zfill(3) + ".log")
         self.call_index += 1
         cp = subprocess.run(self.ssh_args(command), stdin=subprocess.DEVNULL,
                             capture_output=True, env=self.env, timeout=timeout)
         log_path.write_bytes((command + "\nreturncode=" + str(cp.returncode) + "\n").encode()
-                             + cp.stdout + b"\nSTDERR:\n" + cp.stderr)
+                             + (b'<private output omitted>' if redact_output else cp.stdout)
+                             + b"\nSTDERR:\n" + cp.stderr)
         if check and cp.returncode:
             raise RuntimeError("Device command failed (exit " + str(cp.returncode) + "); log: " + str(log_path)
                                + "\n" + cp.stderr.decode(errors="replace")[-1800:])
