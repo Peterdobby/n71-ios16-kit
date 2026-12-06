@@ -1,6 +1,47 @@
-# Milestone validation
+# Validation
 
-Date: 2026-12-06.
+Updated: 2026-12-07.
+
+
+## Official-input reconstruction
+
+A clean checkout completed a full build using only the four pinned official
+IPSWs, verified official image caches and dependencies fetched by `setup`. The
+builder did not consume the historical prepared payload or device files.
+
+- All four IPSWs passed size, SHA-1, SHA-256 and BuildManifest identity checks.
+- The reconstructed raw kernel and device tree match the baseline's pinned
+  digests; both passed IM4P decoding round trips.
+- 453 official-file copies and eight file patches resolved without missing
+  sources. Original UID/GID values were captured for 275,522 selected entries
+  before remounting the official images without ownership enforcement. This
+  permits non-root reads while preserving installed file ownership.
+- All 42 dyld cache files and 192,462 signed pages passed verification.
+- The system archive contains 276,035 entries. The three validated layers contain
+  276,065 entries and 10,123,146,538 uncompressed bytes.
+- The detached launchd signature is valid and its hashes are included in the
+  5,384-entry effective trust cache along with the rebuilt runtime utilities.
+- Comparison against the historical system catalog found seven intended launch
+  job log-redirection removals, the regenerated launchd cache/signature, removal
+  of legacy diagnostic jobs and personal access files, and the new generic job.
+  Other common system file bytes, owners and permissions match the baseline.
+- The resulting local bundle is 5,328,363,520 bytes and contains 14 payload files.
+- A fresh import verified all 14 files and passed the full payload/layer check.
+- Native 19H422 diagnostic assets rebuilt successfully. A six-component target
+  boot bundle passed packaging/readback checks using a synthetic session and
+  the public diagnostic ticket, without USB transmission. WLAN boot options
+  and root-device namespace translation were preserved.
+- 76 host tests passed without skips in the clean checkout, including original
+  ownership preservation and private-key readback log redaction.
+
+Machine-readable results are in [official-build-validation.json](official-build-validation.json).
+
+The new candidate uses a generic runtime and per-install SSH credentials. It has
+not yet received a fresh physical installation or device boot test. Historical
+Hello/Wi-Fi observations below apply to the previous prepared baseline. They are
+not proof that the newly reconstructed candidate has booted. Activation and
+cellular service remain unresolved. The optional Finder-style IPSW assembly and
+restore path is still unverified.
 
 ## Previously observed on the physical N71AP
 

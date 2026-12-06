@@ -1,0 +1,127 @@
+{
+  "schema": "n71.official-input-validation/v1",
+  "date": "2026-12-07",
+  "build_implementation_commit": "a2dd839",
+  "clean_checkout": true,
+  "historical_prepared_payload_used_as_build_input": false,
+  "official_ipsws_verified": {
+    "native156": {
+      "size": 5269474039,
+      "sha1": "175e51f7a37fed66847d2d9615a907c677a241aa",
+      "sha256": "7a596f21a7335715ff65c3bd116679cce525838b41d060ef5db052faaf1ac9df",
+      "version": "15.6",
+      "build": "19G71"
+    },
+    "ipad162": {
+      "size": 5479766740,
+      "sha1": "f4f4277d247774c96f2721504f7b00f15d9e4647",
+      "sha256": "b532aa0f56173a0d8a5b08475c820fb3aab537448697650db8dbbf3630ad8686",
+      "version": "16.2",
+      "build": "20C65"
+    },
+    "phone162": {
+      "size": 5803383453,
+      "sha1": "d2070b6d9d4fd6d0dab5eec3ece78d4b9e0dfbde",
+      "sha256": "051cd32f4d1ca39c1f26b1fe748cfc3404b812b36dce4ca42aa6435b38a0344f",
+      "version": "16.2",
+      "build": "20C65"
+    },
+    "native1588": {
+      "size": 5270350276,
+      "sha1": "b8d93af9335b4182cf4ed5160cf4ca63e25d131a",
+      "sha256": "906751cb5d10ebe666b3873496e5bd1c3ede0cabd26f3a4e10812602855a6ffd",
+      "version": "15.8.8",
+      "build": "19H422"
+    }
+  },
+  "official_image_caches_checked_against_ipsws": true,
+  "core": {
+    "official_inputs_only": true,
+    "components": {
+      "kernel": {
+        "raw_size": 44646400,
+        "raw_sha256": "1345397c0be9287a52e3fda5c7e004a7b720b52659dee340b0cfb173bd876d9d",
+        "file": "kernel.im4p",
+        "personalized": false,
+        "roundtrip_verified": true
+      },
+      "devicetree": {
+        "raw_size": 142392,
+        "raw_sha256": "3c33bb10d111d4e3ad951bcab986da05463373ffe2c4c78ad7e3f5109b50a359",
+        "file": "devicetree.im4p",
+        "personalized": false,
+        "roundtrip_verified": true
+      },
+      "sep": {
+        "file": "sep.im4p",
+        "firmware": "native1588",
+        "personalized": false
+      }
+    }
+  },
+  "system_layers": {
+    "entries": 276065,
+    "uncompressed_bytes": 10123146538
+  },
+  "selected_original_ownership_entries": 275522,
+  "root_entries": 276035,
+  "dyld": {
+    "files_checked": 42,
+    "pages_checked": 192462,
+    "invalid_pages": 0
+  },
+  "trust_entries": 5384,
+  "baseline_comparison": {
+    "missing_legacy_files": 24,
+    "added_generic_job_files": 1,
+    "intentional_job_log_cleanups": 7,
+    "regenerated_cache_and_signature_files": 2,
+    "unexplained_common_file_changes": 0,
+    "common_file_ownership_and_permissions_match": true
+  },
+  "bundle": {
+    "size": 5328363520,
+    "sha256": "ed83fc53ccefb509bc6de7b8ae27e0be3ecaad0dd47ee11d8ebbb9c5377d58bc",
+    "payload_files": 14
+  },
+  "fresh_import": {
+    "files_verified": 14,
+    "payload_validated": true
+  },
+  "native_diagnostic_assets": {
+    "rebuilt_from_19H422": true,
+    "packaging_roundtrip_verified": true,
+    "verified": true
+  },
+  "prepared_target_boot": {
+    "synthetic_install_session": true,
+    "public_diagnostic_ticket_only": true,
+    "components_verified": 6,
+    "root_namespace_translation_verified": true,
+    "wifi_policy_present": true,
+    "localboot": false,
+    "ramdisk": false,
+    "runtime_files": 19,
+    "device_keys_in_bundle": false,
+    "device_modified": false
+  },
+  "host_tests": {
+    "run": 76,
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0
+  },
+  "decoded_recipe_privacy_scan": {
+    "recipes_scanned": 11,
+    "passed": true
+  },
+  "device_keys_in_bundle": false,
+  "device_modified": false,
+  "physical_validation": {
+    "new_official_candidate_fresh_install_verified": false,
+    "new_official_candidate_boot_verified": false,
+    "historical_display_and_wifi_baseline_verified": true,
+    "baseband_resolved": false,
+    "activation_resolved": false
+  }
+}
