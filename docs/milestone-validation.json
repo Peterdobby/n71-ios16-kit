@@ -41,7 +41,7 @@
     "wifi_policy_present": true,
     "device_modified": false
   },
-  "clean_checkout_tests": false,
+  "clean_checkout_tests": true,
   "physical_validation": {
     "historical_stable_display_confirmed": true,
     "historical_stable_cold_boot_repeated": true,
@@ -55,5 +55,11 @@
     "source_only": true,
     "apple_firmware_included": false,
     "device_private_data_included": false
+  },
+  "public_source_audit": {
+    "passed": true,
+    "tracked_text_files": 42,
+    "machine_paths_found": false,
+    "device_identifiers_found": false
   }
 }

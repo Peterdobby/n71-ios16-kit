@@ -22,7 +22,8 @@ fixes.
 
 ## Public export host checks
 
-- 64 host tests passed, covering firmware archive integrity, device binding,
+- 64 host tests passed in both the export directory and a clean Git checkout,
+  covering firmware archive integrity, device binding,
   archive traversal/link rejection, DFU/board/ECID checks, diagnostic identity,
   Preboot staging, full six-component boot, progress output, and Y/N interaction.
 - The actual stable payload was packaged as a 5,309,091,840-byte `.n71fw` file.
