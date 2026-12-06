@@ -58,8 +58,9 @@ def fetch_all(directory):
         if output.exists():result[role]=verify(output,spec);continue
         partial=output.with_name(output.name+'.part')
         print('Downloading official IPSW: '+output.name,flush=True)
-        subprocess.run(['curl','--fail','--location','--retry','3','--continue-at','-',
-                        '--output',str(partial),spec['url']],check=True)
+        if not partial.exists() or partial.stat().st_size!=spec['size']:
+            subprocess.run(['curl','--fail','--location','--retry','3','--continue-at','-',
+                            '--output',str(partial),spec['url']],check=True)
         result[role]=verify(partial,spec);partial.replace(output)
         result[role]['path']=str(output.resolve())
     return result

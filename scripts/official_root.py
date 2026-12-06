@@ -109,8 +109,9 @@ def directory(archive,name,seen):
         archive.addfile(item);seen.add(name)
 
 
-def write_system(path,mounts,overrides,generated,work):
+def write_system(path,mounts,overrides,generated,work,ownership):
     selected=plan(mounts);replacements={**overrides,**generated};seen=set();catalog={};last_role=None
+    if set(selected)!=set(ownership):raise ValueError('Official image tree changed after ownership capture')
     with path.open('xb') as raw,gzip.GzipFile(filename='',mode='wb',fileobj=raw,compresslevel=1,mtime=0) as compressed:
         with tarfile.open(fileobj=compressed,mode='w',format=tarfile.PAX_FORMAT) as archive:
             def add(name,item,file=None):
@@ -129,6 +130,7 @@ def write_system(path,mounts,overrides,generated,work):
                 if role!=last_role:archive.inodes.clear();last_role=role
                 file=mounts[role]/source['path'];info=archive.gettarinfo(str(file),arcname=name)
                 info.uname=info.gname=''
+                info.uid,info.gid=ownership[name]
                 if name in replacements:
                     row=replacements[name];prior=file.lstat();archive.inodes.pop((prior.st_ino,prior.st_dev),None)
                     file=row['path'];info.type=tarfile.REGTYPE;info.linkname=''
@@ -160,7 +162,7 @@ def write_files_archive(path,files):
                 seen.add(name)
 
 
-def build_layers(inputs,mounts,output,work):
+def build_layers(inputs,mounts,output,work,ownership):
     output,work=Path(output),Path(work);work.mkdir(parents=True,exist_ok=True)
     print('Reconstructing official system overrides...',flush=True)
     overrides=prepare_overrides(mounts,work)
@@ -182,7 +184,7 @@ def build_layers(inputs,mounts,output,work):
     trusted=official_entries(inputs)|extras
     (output/'boot/trustcache.im4p').write_bytes(payload(b'trst',trust_payload(trusted)))
     print('Writing complete official-input system archive...',flush=True)
-    catalog=write_system(output/'rootfs.tar.gz',mounts,overrides,generated,work)
+    catalog=write_system(output/'rootfs.tar.gz',mounts,overrides,generated,work,ownership)
     write_files_archive(output/'runtime-overlay.tar.gz',runtime)
     pair={name:generated[name] for name in (CACHE,SIGNATURE)}
     write_files_archive(output/OVERLAY,pair)

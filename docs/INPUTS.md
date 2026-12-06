@@ -1,34 +1,63 @@
-# Local input contract
+# Official firmware inputs
 
-This milestone consumes the existing prepared N71 Stage18U payload. It is a
-reproducible packaging/install tool for that payload, rather than a from-stock
-N71 kernel transplantation recipe.
+`fetch-official` downloads four pinned, unmodified IPSWs from Apple's HTTPS CDN.
+`build-official` checks file size, SHA-1, SHA-256, build number and the required
+erase identity before extracting any components. Existing local files must pass
+the same checks. The full download is approximately 21.8 GB.
 
-The candidate directory must contain:
+| Role | Official IPSW | Purpose |
+| --- | --- | --- |
+| `native156` | iPhone 6s, 15.6 / 19G71 | A9 hardware components and native firmware |
+| `ipad162` | iPad (5th generation), 16.2 / 20C65 | System, cryptexes and target kernel |
+| `phone162` | iPhone 8, 16.2 / 20C65 | Phone-specific system resources and trust entries |
+| `native1588` | iPhone 6s, 15.8.8 / 19H422 | Diagnostic RAM disk and compatible SEP |
 
-- `receipt.json`, with schema `surrealra1n.n71.stage18u-userspace/v1`, profile
-  `18u`, and the N71AP / iPhone8,1 / 16.2 / 20C65 target identity.
-- `dependencies.json` and `install-contract.json`, covered by that receipt.
-- The declared `rootfs.tar.gz`, `runtime-overlay.tar.gz` and
-  `launchd-signature-overlay.tar.gz` system layers.
-- The boot files referenced by `dependencies.json`.
-- `launchd-signature-fix.json` and every replacement file it declares.
+The filenames, Apple URLs and digests are in
+[`sources/official-firmware.json`](../sources/official-firmware.json).
+`--firmware-dir` selects a directory containing these exact filenames. IPSWs may
+be symlinked into that directory; their resolved bytes are still fully verified.
+No prepared N71 payload, historical device directory or personal SSH key is a
+build input.
 
-The validator checks file sizes and SHA-256 values, detached launchd signatures,
-the matching trust cache, the overlay contents, and archive path types. Import
-preserves the original local candidate byte-for-byte. It rejects experimental
-radio payloads when building the stable firmware bundle.
+## Reconstruction recipes
 
-Some historical runtime overlays contain a device-bound diagnostic service. If
-the contract declares an ECID binding, installation is restricted to that ECID.
-Removing an IMG4 envelope does not remove this userspace binding. Creating a
-generic, independently provisioned runtime overlay remains future work.
+[`patches/n71-20c65`](../patches/n71-20c65) contains version-specific binary patch
+recipes. Each recipe checks the decoded source bytes and final output digest.
+The kernel and device tree are reconstructed from official native and donor
+components. The system recipe selects official image trees, copies 453 overrides
+from verified source files and applies eight file patches.
 
-The required native IPSW is the exact iPhone8,1 15.8.8 / 19H422 file recorded in
-`sources/n71-base-15.8.8.json`. `fetch` downloads it from Apple CDN and verifies
-its size, SHA-256 and BuildManifest. Firmware decryption facts in this JSON are
-public values attributed to the linked Apple Wiki revision, not a device ticket.
+The builder generates the N71 jetsam policy and launch jobs, removes historical
+diagnostic jobs/log redirections, signs the final launchd cache, and includes the
+required CodeDirectory hashes in a new trust cache. All 42 dyld cache files and
+192,462 signed pages are checked. Generic runtime utilities are extracted from
+the pinned SSH archive/native diagnostic image; the clock helper is compiled
+from the included C source with Apple Command Line Tools.
 
-Keep prepared payloads, `.n71fw` bundles, IPSWs, keys, tickets, device records and
-logs outside Git. The repository's ignore rules cover standard working paths;
-public source validation also rejects accidental private artifact tracking.
+This reconstructs the published binary port; it does not compile Apple's iOS
+sources or automatically adapt patches to other builds or boards. Radio
+experiments are excluded. Building a candidate does not prove a successful
+device installation, activation or cellular service.
+
+## Candidate and bundle contract
+
+The generated candidate contains `receipt.json`, `dependencies.json`,
+`install-contract.json`, `official-build.json`, four boot components, three system
+layers and the launchd signature repair manifest. Existing Stage18U candidates
+remain supported by `build-firmware` and `import-firmware` for local compatibility.
+All declared file sizes, SHA-256 values, launchd signatures, overlays, trust data
+and archive path types are verified.
+
+Official-input bundles contain no SSH credentials and have no historical ECID
+binding. Installation generates separate client and host keys, writes only the
+required credentials to the selected device, and retains the host-side private
+client key under the private session directory. Older local payloads retain any
+ECID binding declared by their original contract.
+
+The native 15.8.8 download/decryption metadata used by the diagnostic asset
+builder is also recorded in `sources/n71-base-15.8.8.json`. Its public decryption
+facts are attributed to the linked Apple Wiki revision.
+
+Keep IPSWs, scratch images, candidates, bundles, keys, tickets and device logs
+outside Git. Standard generated paths are ignored and the public source audit
+rejects tracked private artifacts.

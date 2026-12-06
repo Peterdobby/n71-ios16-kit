@@ -4,11 +4,11 @@ An experimental macOS command-line kit for building a local firmware bundle,
 installing an iOS 16.2 system volume, and tether-booting a **Samsung A9 N71AP
 iPhone 6s** from native **iOS 15.8.8 (19H422)**.
 
-**Milestone release:** this repository packages the existing N71 hardware port.
-It requires a separately prepared, validated N71 Stage18U system payload. It does
-**not** yet rebuild the complete hardware port from stock Apple IPSWs alone.
-Apple system files, prepared payloads, device tickets and private keys are not
-distributed here.
+The official-input builder reconstructs the N71 port from four unmodified Apple
+IPSWs and the version-pinned patch recipes in this repository. A private prepared
+system payload is no longer required. This is binary reconstruction from official
+components, not compilation of iOS from source. Firmware downloads and generated
+files remain local.
 
 ## Current status
 
@@ -19,7 +19,8 @@ distributed here.
 | Display baseline | Hello/home screen confirmed, including a repeated cold tethered boot |
 | Wi-Fi baseline | Legacy driver restored; scanning and Internet connectivity confirmed |
 | Baseband and activation | Unresolved; experimental radio candidates excluded from the stable workflow |
-| Public export | Host tests and local bundle/build checks; a fresh-device public-export installation has not been repeated |
+| Official-input build | Complete system reconstruction and local bundle validation; see the validation report |
+| Fresh installation | The newly reconstructed candidate has not yet been installed and booted on a fresh device |
 
 The latest radio experiment remained at the Apple logo. It is not the baseline
 published here. See [validation](docs/VALIDATION.md) for the separation between
@@ -27,44 +28,54 @@ past device results and current host checks.
 
 ## Requirements
 
-- macOS, Bash, Python 3.10 or later, and at least 30 GB of working space.
+- macOS, Bash, Python 3.10 or later, and Apple Command Line Tools (`clang`, `lipo`,
+  `codesign`). Allow 80 GB for downloads, scratch images and bundle/import checks.
 - `irecovery`, `iproxy`, `idevice_id`, `ideviceinfo`, `ssh`, and `curl` in `PATH`.
   The USB tools come from [libirecovery](https://github.com/libimobiledevice/libirecovery),
   [libusbmuxd](https://github.com/libimobiledevice/libusbmuxd), and
   [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice).
 - A Samsung A9 N71AP iPhone 6s already running native iOS 15.8.8.
   N71mAP, iPhone 6s Plus and iPad mini 4 are not supported by this release.
-- Your prepared stable system payload, described in [local inputs](docs/INPUTS.md).
+- Four official IPSWs, downloaded and verified by the kit; see [inputs](docs/INPUTS.md).
 - A USB cable; a DCSD cable is optional for serial capture at 115200 baud.
 
 Installation adds a system volume and replaces its Preboot components. The first
 iOS 16 boot may migrate existing Data. Keep a device backup. Preboot rollback
 does not undo Data migration.
 
-## Build a local firmware bundle
+## Build from official firmware
 
 ```sh
 git clone https://github.com/Peterdobby/n71-ios16-kit.git
 cd n71-ios16-kit
 ./n71.sh setup
-./n71.sh fetch
-
-# This is your existing prepared N71 payload, not an extracted stock IPSW.
-./n71.sh build-firmware \
-  --candidate /absolute/path/to/stage18u-display-ready \
-  --output output/n71-stable.n71fw
-```
-
-`.n71fw` is a Kit firmware bundle containing the verified system layers,
-components and receipts. It is a tar-based format with a SHA-256 file manifest,
-not a Finder restore IPSW. Device-bound payloads retain their ECID binding.
-
-## Import, prepare, install and boot
-
-```sh
-./n71.sh import-firmware --firmware output/n71-stable.n71fw
+./n71.sh fetch-official
+./n71.sh build-official
 ./n71.sh build
 ./n71.sh check
+```
+
+`build-official` writes `work/candidate` and uses `work/candidate-work` for
+verified scratch images. It checks all four IPSW digests and identities before
+reconstructing the kernel, device tree, system layers, detached launchd signature
+and boot trust cache. Existing output directories are refused. See the
+[workflow guide](docs/WORKFLOW.md) for custom input and scratch locations.
+
+Optionally save the candidate as a portable local bundle:
+
+```sh
+./n71.sh build-firmware --output output/n71-official.n71fw
+```
+
+`.n71fw` contains the verified system layers, components and receipts with a
+SHA-256 file manifest. On another checkout, run `setup`, `fetch`,
+`import-firmware --firmware /path/to/n71-official.n71fw`, then `build` and `check`.
+Import requires an absent `work/candidate`. The bundle contains no device SSH
+credentials; each installation generates its own keys.
+
+## Install and boot
+
+```sh
 
 # Enter DFU with only the target device connected.
 ./n71.sh install --ecid 0xYOUR_ECID --install-ack
@@ -86,7 +97,7 @@ does not treat transfer completion as OS or display success.
 ## Optional IPSW archive assembly
 
 `scripts/build_n71_ipsw.py` also assembles an experimental custom IPSW from the
-prepared payload, a native 15.8.8 restore skeleton, and explicit local restore
+generated candidate, a native 15.8.8 restore skeleton, and explicit local restore
 tools/template inputs. See [IPSW assembly](docs/IPSW.md). Building this archive
 does not establish that a Finder or idevicerestore restore is supported. The
 device-tested installation route is the SSH RAM-disk/APFS workflow above.

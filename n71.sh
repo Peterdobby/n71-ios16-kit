@@ -69,7 +69,7 @@ while :; do
     printf '==================================================\n'
     printf ' 1. Set up pinned tools\n 2. Download / verify native iOS 15.8.8\n'
     printf ' A. Download / verify all official IPSW build inputs\n O. Build N71 system from official IPSWs\n'
-    printf ' B. Build a local firmware bundle from a prepared stable payload\n'
+    printf ' B. Package a local N71 firmware bundle\n'
     printf ' I. Import a local firmware bundle\n'
     printf ' 3. Build diagnostic and boot assets\n 4. Validate payload and assets\n'
     printf ' 5. Install system volume and Preboot (DFU)\n C. Resume installation (same SSH RAM disk)\n'
@@ -85,8 +85,9 @@ while :; do
         3) run_backend build --assets "$N71_ASSETS"; pause_menu ;;
         4) run_backend check --assets "$N71_ASSETS"; pause_menu ;;
         b|B)
-            printf 'Prepared stable payload directory: '
+            printf 'N71 candidate directory (blank uses work/candidate): '
             IFS= read -r N71_SOURCE || exit 0
+            N71_SOURCE="${N71_SOURCE:-$N71_PROJECT_DIR/work/candidate}"
             printf 'New output .n71fw path: '
             IFS= read -r N71_OUTPUT || exit 0
             run_backend build-firmware --candidate "$N71_SOURCE" --output "$N71_OUTPUT"

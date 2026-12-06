@@ -528,7 +528,7 @@ def main():
     parser.add_argument('--session-name',default='main')
     parser.add_argument('--assets',type=Path,default=ASSETS)
     parser.add_argument('--candidate',type=Path,default=CANDIDATE,
-                        help='prepared stable N71 payload directory (local input)')
+                        help='N71 candidate directory (default: work/candidate)')
     parser.add_argument('--native',type=Path,default=NATIVE)
     parser.add_argument('--firmware',type=Path,help='local .n71fw bundle')
     parser.add_argument('--output',type=Path)

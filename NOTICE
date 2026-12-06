@@ -10,7 +10,7 @@ Workflow reference:
   Revision: 28c7e2a94219858ecf5a5e216d511e95142a1158
   Diagnostic RAM disk -> APFS root -> personalized Preboot -> tethered boot.
 
-Radio research reference (not enabled in this milestone):
+Radio research reference (experimental radio patches are not enabled):
   refract, CelestialSayuki
   https://github.com/CelestialSayuki/refract
   Revision: 7523adbfe7649dc7e8033e517a7858d46c4607f5
@@ -24,9 +24,13 @@ sources/iboot-localboot-tool.json:
   verygenericname/sshtars
   verygenericname/SSHRD_Script
 
-Native firmware metadata and public decryption facts:
+Official firmware metadata and public decryption facts:
+  Four Apple CDN inputs are pinned in sources/official-firmware.json.
   The Apple Wiki revision and contributor are recorded in
   sources/n71-base-15.8.8.json.
 
-No Apple firmware, device-specific tickets, private SSH keys, activation
+Version-pinned binary reconstruction recipes in patches/n71-20c65 operate on
+official Apple components; they are not an Apple source-code build.
+
+No complete Apple firmware, device-specific tickets, private SSH keys, activation
 records, or raw device logs are distributed with this source repository.
