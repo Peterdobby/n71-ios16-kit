@@ -1,4 +1,3 @@
-import gzip
 from pathlib import Path
 import plistlib
 import tarfile

@@ -46,6 +46,7 @@ def mounted_images(inputs,work):
             attach(path,mount,'on');mounts[role]=mount
         # Read original UID/GID before disabling ownership. macOS then permits
         # non-root reads of 0600 official files; archive ownership stays original.
+        print('Recording original system file ownership...',flush=True)
         ownership={}
         for name,row in plan(mounts).items():
             info=(mounts[row['image']]/row['path']).lstat()
@@ -55,6 +56,7 @@ def mounted_images(inputs,work):
             subprocess.run(['hdiutil','detach',str(mount)],check=True,capture_output=True)
             attached.remove(mount)
         for role,mount in mounts.items():attach(work/(role+'.dmg'),mount,'off')
+        print('Official images ready for unprivileged, read-only assembly.',flush=True)
         yield mounts,ownership
     finally:
         errors=[]
@@ -117,10 +119,15 @@ def build_official(firmware_dir,output,work=None):
         raise OSError('Insufficient working space for official images and the generated firmware')
     output.mkdir(parents=True);work.mkdir(parents=True,exist_ok=True)
     (work/'progress.json').write_text(json.dumps({'phase':'building','official_inputs_verified':True})+'\n')
-    core=build_core(inputs,output/'boot',work/'components')
-    with mounted_images(inputs,work/'images') as (mounts,ownership):
-        layers=build_layers(inputs,mounts,output,work/'root',ownership)
-    report=finish_candidate(output,inputs,core,layers)
+    try:
+        core=build_core(inputs,output/'boot',work/'components')
+        with mounted_images(inputs,work/'images') as (mounts,ownership):
+            layers=build_layers(inputs,mounts,output,work/'root',ownership)
+        report=finish_candidate(output,inputs,core,layers)
+    except Exception as error:
+        (work/'progress.json').write_text(json.dumps({'phase':'failed','error':str(error),
+            'official_inputs_verified':True,'device_modified':False})+'\n')
+        raise
     (work/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
     (work/'progress.json').write_text(json.dumps({'phase':'complete','official_inputs_only':True})+'\n')
     print('Official-input N71 firmware candidate built and validated.',flush=True)
