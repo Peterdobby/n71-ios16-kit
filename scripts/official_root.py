@@ -116,7 +116,7 @@ def write_system(path,mounts,overrides,generated,work,ownership):
         with tarfile.open(fileobj=compressed,mode='w',format=tarfile.PAX_FORMAT) as archive:
             def add(name,item,file=None):
                 if name in seen:raise ValueError('Duplicate official root entry: '+name)
-                row={'type':item.type.decode(),'uid':item.uid,'gid':item.gid,'mode':item.mode,'size':item.size}
+                row={'type':item.type.decode(),'uid':item.uid,'gid':item.gid,'mode':item.mode & 0o7777,'size':item.size}
                 if item.isfile():
                     with file.open('rb') as stream:
                         source=HashingReader(stream);archive.addfile(item,source);row['sha256']=source.sha.hexdigest()
