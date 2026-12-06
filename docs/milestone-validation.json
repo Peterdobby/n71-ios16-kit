@@ -1,0 +1,59 @@
+{
+  "schema": "n71.public-milestone-validation/v1",
+  "date": "2026-12-06",
+  "target": {
+    "board": "n71ap",
+    "product": "iPhone8,1",
+    "version": "16.2",
+    "build": "20C65"
+  },
+  "base_system": {
+    "version": "15.8.8",
+    "build": "19H422"
+  },
+  "host_tests": {
+    "run": 64,
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0
+  },
+  "real_local_bundle": {
+    "build_verified": true,
+    "size": 5309091840,
+    "imported_files_verified": 57,
+    "device_modified": false
+  },
+  "system_layers": {
+    "entries": 276066,
+    "uncompressed_bytes": 10123137813,
+    "validated": true
+  },
+  "native_diagnostic_assets": {
+    "rebuilt_from_pinned_ipsw": true,
+    "kernel_packaging_roundtrip_verified": true,
+    "sparse_delta_matches_historical_builder": true,
+    "files_verified": 6
+  },
+  "prepared_target_boot": {
+    "component_count": 6,
+    "localboot": false,
+    "ramdisk": false,
+    "wifi_policy_present": true,
+    "device_modified": false
+  },
+  "clean_checkout_tests": false,
+  "physical_validation": {
+    "historical_stable_display_confirmed": true,
+    "historical_stable_cold_boot_repeated": true,
+    "historical_wifi_internet_confirmed": true,
+    "public_export_fresh_install_repeated": false,
+    "latest_radio_experiment_passed": false,
+    "activation_resolved": false,
+    "cellular_service_resolved": false
+  },
+  "distribution": {
+    "source_only": true,
+    "apple_firmware_included": false,
+    "device_private_data_included": false
+  }
+}

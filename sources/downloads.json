@@ -1,0 +1,57 @@
+[
+  {
+    "path": "tools/img4",
+    "repo": "LukeZGD/Semaphorin",
+    "upstream_path": "Darwin/img4",
+    "git_blob_sha": "b1f90238e064bbb2cf60dfcb1eb95faf0a2213e2",
+    "sha256": "950f92494494753b309bea222b7b76f786f4594aee547b93dcc28a5a63dd7b18",
+    "bytes": 97872
+  },
+  {
+    "path": "tools/img4tool",
+    "repo": "LukeZGD/Semaphorin",
+    "upstream_path": "Darwin/img4tool",
+    "git_blob_sha": "f936ee8fa376bcf62fb0c761c4901b0404fd2630",
+    "sha256": "cca722a294386da447862782592c7959ffe9289f0c0c6b8127d2012f03497f58",
+    "bytes": 3331008
+  },
+  {
+    "path": "tools/KPlooshFinder",
+    "repo": "LukeZGD/Semaphorin",
+    "upstream_path": "Darwin/KPlooshFinder",
+    "git_blob_sha": "8c688df8fd180dd563287c5485c3bc78c511bbba",
+    "sha256": "bb36c435bc345321b56764a64d047b79f951cd2669fd91da4a94228c9df5de77",
+    "bytes": 175776
+  },
+  {
+    "path": "tools/hfsplus",
+    "repo": "LukeZGD/Legacy-iOS-Kit",
+    "upstream_path": "bin/macos/hfsplus",
+    "git_blob_sha": "7a6cd3eb38bfe6927d762efea3c40c04bdb8f832",
+    "sha256": "c44bca3a442ed628ac39b416a7a02854b7d3005a68c654cd4844ff8933c13ee7",
+    "bytes": 4407268
+  },
+  {
+    "path": "tools/gaster",
+    "repo": "LukeZGD/Legacy-iOS-Kit",
+    "upstream_path": "bin/macos/gaster",
+    "git_blob_sha": "26662b57c21214b6a1e0eca50c1b8f72be61b1ec",
+    "sha256": "1a208ff60ce42626da6574b8a6bcd8306e6220cf95c40b46c2ef1f4dee9b95f0",
+    "bytes": 121120
+  },
+  {
+    "path": "sources/ssh.tar.gz",
+    "repo": "verygenericname/sshtars",
+    "upstream_path": "ssh.tar.gz",
+    "git_blob_sha": "70abb686530ccbf268430d1bd1f9c74a012f92a8",
+    "sha256": "ddfa230acd2789c7e61ddb0d2ec3df9a6c741f2ddcab58fc1a826d278be1d74d",
+    "bytes": 11689859
+  },
+  {
+    "path": "sources/diagnostic-tickets/0x8000.shsh",
+    "repo": "verygenericname/SSHRD_Script",
+    "upstream_path": "other/shsh/0x8000.shsh",
+    "git_blob_sha": "8797ebff146f89ad27560813d15cd507f6bf059c",
+    "sha256": "5f2aa6695d46aa2b1f761bef621560971f4f9b6ac0845d9cd60f342660c77f39"
+  }
+]

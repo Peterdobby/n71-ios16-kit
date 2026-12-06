@@ -1,0 +1,21 @@
+{
+  "product": "iPhone8,1",
+  "board": "n71ap",
+  "cpid": 32768,
+  "bdid": 4,
+  "version": "15.8.8",
+  "build": "19H422",
+  "filename": "iPhone_4.7_15.8.8_19H422_Restore.ipsw",
+  "url": "https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77510/5D4563BF-445C-4D8D-AF56-0BAC336265F3/iPhone_4.7_15.8.8_19H422_Restore.ipsw",
+  "size": 5270350276,
+  "sha256": "906751cb5d10ebe666b3873496e5bd1c3ede0cabd26f3a4e10812602855a6ffd",
+  "sha1": "b8d93af9335b4182cf4ed5160cf4ca63e25d131a",
+  "metadata_source": "https://api.ipsw.me/v4/device/iPhone8,1?type=ipsw",
+  "keys_source": "https://theapplewiki.com/index.php?title=Keys:SkyUpdate_19H422_(iPhone8,1)&oldid=335418",
+  "keys_license": "Public firmware key facts transcribed from The Apple Wiki; page text CC BY-SA; contributor IAdam1n.",
+  "keys": {
+    "iBSS": "eecca822f8e08aecb588d8db8511eb71e880ff0db2089982b06a31d398306ef58e8dd5c9464a8f6a0c2ab42e3af60564",
+    "iBEC": "43ed08db92e1e32a376e7507003a88e183b7f9a5fa830a85da062db32661255c58c6b86fb574a160d168158331fcfd59"
+  },
+  "kernel_build": "xnu-8020.241.44~1/RELEASE_ARM64_S8000"
+}

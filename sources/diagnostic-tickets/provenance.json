@@ -1,0 +1,9 @@
+[
+  {
+    "path": "sources/diagnostic-tickets/0x8000.shsh",
+    "repository": "verygenericname/SSHRD_Script",
+    "upstream_path": "other/shsh/0x8000.shsh",
+    "git_blob_sha": "8797ebff146f89ad27560813d15cd507f6bf059c",
+    "sha256": "5f2aa6695d46aa2b1f761bef621560971f4f9b6ac0845d9cd60f342660c77f39"
+  }
+]
