@@ -1,8 +1,12 @@
 import base64
+import os
 from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
+from subprocess import CompletedProcess
+from nand_link import Native15Link
 from runtime_keys import generate,dropbear_key
 
 
@@ -36,3 +40,16 @@ class RuntimeKeyTests(unittest.TestCase):
     def test_existing_credential_directory_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaises(FileExistsError):generate(Path(temp))
+
+    def test_private_readback_is_available_for_validation_but_absent_from_logs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            link=Native15Link.__new__(Native15Link)
+            link.folder=Path(temp);link.call_index=0;link.env=dict(os.environ)
+            secret=b'private-key-readback-fixture'
+            with patch.object(link,'ssh_args',return_value=['fixture']),patch('nand_link.subprocess.run',
+                    return_value=CompletedProcess(['fixture'],0,secret,b'')):
+                result=link.call('/bin/cat /mnt8/usr/local/etc/n71-access/hostkey',redact_output=True)
+            self.assertEqual(result.stdout,secret)
+            log=(Path(temp)/'remote-000.log').read_bytes()
+            self.assertNotIn(secret,log)
+            self.assertIn(b'<private output omitted>',log)
